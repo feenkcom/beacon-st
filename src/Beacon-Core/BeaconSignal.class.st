@@ -25,7 +25,7 @@ Class {
 	#classInstVars : [
 		'enabled'
 	],
-	#category : #'Beacon-Core-Signals'
+	#category : #'Beacon-Core-Beacon'
 }
 
 { #category : #accessing }

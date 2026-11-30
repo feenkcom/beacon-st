@@ -31,7 +31,7 @@ Class {
 		'SamplePeriod',
 		'SampleProcess'
 	],
-	#category : #'Beacon-ExtraSignals'
+	#category : #'Beacon-Signals-Signals'
 }
 
 { #category : #'instance creation' }

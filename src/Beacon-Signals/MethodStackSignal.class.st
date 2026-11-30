@@ -12,7 +12,7 @@ Full Example:
 Class {
 	#name : #MethodStackSignal,
 	#superclass : #ThisContextSignal,
-	#category : #'Beacon-ExtraSignals'
+	#category : #'Beacon-Signals-Signals'
 }
 
 { #category : #'as yet unclassified' }

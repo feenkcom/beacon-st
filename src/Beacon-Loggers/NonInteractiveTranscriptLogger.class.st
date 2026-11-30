@@ -15,7 +15,7 @@ NonInteractiveTranscriptLogger runDuring: [
 Class {
 	#name : #NonInteractiveTranscriptLogger,
 	#superclass : #SignalLogger,
-	#category : #'Beacon-Core-Loggers'
+	#category : #'Beacon-Loggers'
 }
 
 { #category : #registering }

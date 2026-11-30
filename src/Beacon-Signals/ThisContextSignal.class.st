@@ -9,7 +9,7 @@ Class {
 	#instVars : [
 		'stack'
 	],
-	#category : #'Beacon-ExtraSignals'
+	#category : #'Beacon-Signals-Signals'
 }
 
 { #category : #'instance creation' }

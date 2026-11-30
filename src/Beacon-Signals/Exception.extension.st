@@ -1,6 +1,6 @@
 Extension { #name : #Exception }
 
-{ #category : #'*Beacon-ExtraSignals' }
+{ #category : #'*Beacon-Signals' }
 Exception >> emit [
 	^ ExceptionSignal emit: self
 ]

@@ -17,7 +17,7 @@ Full Example:
 Class {
 	#name : #ContextStackSignal,
 	#superclass : #ThisContextSignal,
-	#category : #'Beacon-ExtraSignals'
+	#category : #'Beacon-Signals-Signals'
 }
 
 { #category : #initialize }
