@@ -13,6 +13,7 @@ BaselineOfBeacon >> baseline: spec [
 				baseline: 'BeaconCore'
 				with: [ spec repository: 'github://feenkcom/beacon-st:main/src' ].
 			spec
+				package: #'Beacon-Core-GT' with: [ spec requires: #('BeaconCore') ];
 				package: #'Beacon-SerializingLoggers'
 					with: [ spec requires: #('BeaconCore') ];
 				package: #'Beacon-Syslog'
