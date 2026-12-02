@@ -13,7 +13,7 @@ Class {
 		'exception',
 		'exceptionStack'
 	],
-	#category : #'Beacon-ExtraSignals'
+	#category : #'Beacon-Signals-Signals'
 }
 
 { #category : #'instance creation' }

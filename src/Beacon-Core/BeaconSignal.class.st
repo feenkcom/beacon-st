@@ -25,7 +25,7 @@ Class {
 	#classInstVars : [
 		'enabled'
 	],
-	#category : #'Beacon-Core-Signals'
+	#category : #'Beacon-Core-Beacon'
 }
 
 { #category : #accessing }
@@ -122,8 +122,24 @@ BeaconSignal >> processId [
 ]
 
 { #category : #accessing }
+BeaconSignal >> processId: aString [
+	"Set the receiver's processId.
+	This is normally only used when loading saved instances from file"
+
+	processId := aString
+]
+
+{ #category : #accessing }
 BeaconSignal >> properties [
 	^ properties
+]
+
+{ #category : #accessing }
+BeaconSignal >> properties: aDictionary [
+	"Set the receiver's properties.
+	This is normally only used when loading saved instances from file"
+
+	properties := aDictionary
 ]
 
 { #category : #accessing }
@@ -135,4 +151,12 @@ BeaconSignal >> propertyAt: aSymbol put: anObject [
 { #category : #accessing }
 BeaconSignal >> timestamp [
 	^ timestamp
+]
+
+{ #category : #accessing }
+BeaconSignal >> timestamp: aTimestamp [
+	"Set the receivers timestamp.
+	This is normally only used when loading saved instances from file"
+
+	timestamp := aTimestamp
 ]

@@ -33,7 +33,7 @@ Class {
 		'WritePeriod',
 		'WriteProcess'
 	],
-	#category : #'Beacon-Core-Loggers'
+	#category : #'Beacon-Loggers'
 }
 
 { #category : #registering }

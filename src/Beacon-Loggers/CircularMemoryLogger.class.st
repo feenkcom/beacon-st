@@ -29,7 +29,7 @@ Class {
 		'fullBuffer',
 		'loopCount'
 	],
-	#category : #'Beacon-Core-Loggers'
+	#category : #'Beacon-Loggers'
 }
 
 { #category : #'instance creation' }

@@ -14,7 +14,7 @@ Class {
 	#instVars : [
 		'message'
 	],
-	#category : #'Beacon-Core-Signals'
+	#category : #'Beacon-Signals-Signals'
 }
 
 { #category : #'instance creation' }

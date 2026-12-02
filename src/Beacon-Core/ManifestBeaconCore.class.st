@@ -15,12 +15,9 @@ ManifestBeaconCore class >> mustNotDependOn [
 { #category : #accessing }
 ManifestBeaconCore class >> mustOnlyDependOn [
 	^ {'Announcements-Core'.
-		'Collections-Sequenceable'.
 		'Collections-Strings'.
 		'Collections-Unordered'.
 		'Kernel'.
-		'System-Model'.
 		'System-Time'.
-		'Transcript-NonInteractive'.
 	}
 ]

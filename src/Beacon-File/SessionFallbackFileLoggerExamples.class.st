@@ -1,8 +1,6 @@
 Class {
 	#name : #SessionFallbackFileLoggerExamples,
 	#superclass : #Object,
-	#traits : 'TAssertable',
-	#classTraits : 'TAssertable classTrait',
 	#instVars : [
 		'logger',
 		'fileReference',

@@ -1,6 +1,16 @@
 Extension { #name : #BeaconSignal }
 
 { #category : #'*Beacon-Core-GT' }
+BeaconSignal >> asDictionary [
+
+	^Dictionary new
+		at: #timestamp put: timestamp;
+		at: #processId put: processId;
+		at: #properties put: properties;
+		yourself.
+]
+
+{ #category : #'*Beacon-Core-GT' }
 BeaconSignal >> asGtJsonLogDictionary [
 	| jsonDictionary oneLineContent timestampString |
 
@@ -30,9 +40,9 @@ BeaconSignal class >> fromGtJsonDictionary: aDictionary [
 
 	timestamp := DateAndTime readFrom: (aDictionary at: 'timestamp') readStream.
 	instance := self new
-			basicTimestamp: timestamp;
-			basicProcessId: (aDictionary at: 'processId');
-			basicProperties: (self propertiesFromGtJsonDictionary: (aDictionary at: 'properties' ifAbsent: [ Dictionary new ]));
+			timestamp: timestamp;
+			processId: (aDictionary at: 'processId');
+			properties: (self propertiesFromGtJsonDictionary: (aDictionary at: 'properties' ifAbsent: [ Dictionary new ]));
 			yourself.
 
 	[ message := aDictionary at: 'message'.
@@ -50,6 +60,27 @@ BeaconSignal class >> fromGtJsonDictionary: aDictionary [
 					at: #message put: message asString;
 					at: #messageProcessingError put: ex ].
 	^ instance.
+]
+
+{ #category : #'*Beacon-Core-GT' }
+BeaconSignal class >> fromSton: stonReader [
+
+	| signal |
+
+	stonReader parseListDo: [ :each :idx |
+		idx = 1 ifFalse: [ self error: 'Invalid STON' ].
+		signal := self fromStonDictionary: each ].
+	^signal
+]
+
+{ #category : #'*Beacon-Core-GT' }
+BeaconSignal class >> fromStonDictionary: aDictionary [
+
+	^self new
+			timestamp: (aDictionary at: #timestamp);
+			processId: (aDictionary at: #processId);
+			properties: (aDictionary at: #properties);
+			yourself
 ]
 
 { #category : #'*Beacon-Core-GT' }
@@ -83,18 +114,6 @@ BeaconSignal >> gtOneLineIn: composite [
 ]
 
 { #category : #'*Beacon-Core-GT' }
-BeaconSignal >> processId: aString [
-
-	processId := aString
-]
-
-{ #category : #'*Beacon-Core-GT' }
-BeaconSignal >> properties: aDictionary [
-
-	properties := aDictionary
-]
-
-{ #category : #'*Beacon-Core-GT' }
 BeaconSignal class >> propertiesFromGtJsonDictionary: aDictionary [
 	"Signal properties are keyed by Symbols (properties at: #message); JSON gives String keys"
 
@@ -106,7 +125,8 @@ BeaconSignal class >> propertiesFromGtJsonDictionary: aDictionary [
 ]
 
 { #category : #'*Beacon-Core-GT' }
-BeaconSignal >> timestamp: aDateAndTime [
+BeaconSignal >> stonOn: stonWriter [
 
-	timestamp := aDateAndTime
+	stonWriter writeObject: self streamShortList: [ :array |
+		array add: self asDictionary ]
 ]
